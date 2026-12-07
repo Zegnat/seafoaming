@@ -6,6 +6,8 @@
 <script src="{{ root }}vendor/lite-youtube-embed/lite-yt-embed.js" defer></script>
 {% endif %}
 {% endblock %}
+{# The text starts with the transcript, so the first line of the YouTube description is a better summary. #}
+{% block summary %}{{ (page.extra.description | split(pat="\n") | first | truncate(length=200)) if page.extra.description else config.description }}{% endblock %}
 {% block content %}
 {% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}
 {% set url = "https://www.youtube.com/watch?v=" ~ page.extra.id %}

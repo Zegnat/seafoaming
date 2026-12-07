@@ -5,6 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{% if page %}{{ page.title }}{% else %}{{ section.title }}{% endif %} - {{ config.title }}{% endblock %}</title>
+{# Link previews, for example on Discord. #}
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:title" content="{{ current.title }}">
+<meta property="og:url" content="{{ current.permalink }}">
+{# Without a description, the first paragraph of the text. Zola already escaped its HTML, so it is safe as it is. #}
+{% set first = current.content | split(pat="</p>") | first | striptags | trim %}
+<meta property="og:description" content="{% block summary %}{% if current.description %}{{ current.description }}{% elif first %}{{ first | safe }}{% else %}{{ config.description }}{% endif %}{% endblock %}">
+<meta name="theme-color" content="#6ddab0">
 {# In build mode, scripts/build.ts has combined all stylesheets and scripts into these two files. #}
 <link rel="stylesheet" href="{{ root }}style.css">
 {% if config.mode != "build" %}<script src="{{ root }}vendor/aria-practices/sortable-table.js" defer></script>{% endif %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block summary %}{{ (page.extra.description | split(pat="\n") | first | truncate(length=200)) if page.extra.description else config.description }}{% endblock %}
 {% block content %}
 {% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}
 {% set url = "https://www.youtube.com/playlist?list=" ~ page.extra.id %}
