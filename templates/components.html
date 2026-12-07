@@ -79,3 +79,12 @@
 {% set suffix = "-" ~ kind if kind else "" %}
 <span aria-hidden="true" class="sort">{{<icon name="arrows-sort" />}}{{<icon name={"sort-ascending" ~ suffix} />}}{{<icon name={"sort-descending" ~ suffix} />}}</span>
 {% endcomponent sort_icons %}
+
+{# The image of a link preview, for example on Discord. file is a thumbnail without its size, such as thumbs/ID. #}
+{% component preview_image(file: string) %}
+{% if get_image_metadata(path=file ~ "-640.webp", allow_missing=true) %}
+<meta property="og:image" content="{{ get_url(path=file ~ '-640.webp') }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
+{% endcomponent preview_image %}
+

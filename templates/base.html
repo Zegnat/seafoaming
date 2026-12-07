@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{% if page %}{{ page.title }}{% else %}{{ section.title }}{% endif %} - {{ config.title }}{% endblock %}</title>
-{# Link previews, for example on Discord. #}
+{# Link previews, for example on Discord. Pages with an image in their infobox add it with the preview_image component. #}
 <meta property="og:site_name" content="{{ config.title }}">
 <meta property="og:title" content="{{ current.title }}">
 <meta property="og:url" content="{{ current.permalink }}">

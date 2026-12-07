@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% block head %}
+{% if page.extra.stack %}{% set card = page.extra.stack[0] %}{{<preview_image file={"thumbs/" ~ (card.folder ~ "/" if card.folder else "") ~ card.id} />}}{% endif %}
+{% endblock %}
 {% block summary %}{{ (page.extra.description | split(pat="\n") | first | truncate(length=200)) if page.extra.description else config.description }}{% endblock %}
 {% block content %}
 {% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}

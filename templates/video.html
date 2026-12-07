@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="{{ root }}vendor/lite-youtube-embed/lite-yt-embed.css">
 <script src="{{ root }}vendor/lite-youtube-embed/lite-yt-embed.js" defer></script>
 {% endif %}
+{{<preview_image file={"thumbs/" ~ (page.extra.folder ~ "/" if page.extra.folder else "") ~ page.extra.id} />}}
 {% endblock %}
 {# The text starts with the transcript, so the first line of the YouTube description is a better summary. #}
 {% block summary %}{{ (page.extra.description | split(pat="\n") | first | truncate(length=200)) if page.extra.description else config.description }}{% endblock %}
