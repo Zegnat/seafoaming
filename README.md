@@ -24,6 +24,8 @@ Do not edit the generated pages, because the next update overwrites them. Put al
 
 To link a character to a video, add the video ID to the `videos` list in the front matter of the character page. The video page then shows the character, and the character page shows the video.
 
+A character from another work, such as a game or a cartoon, names that work under `[taxonomies]` in the front matter: `origins = ["League of Legends"]`. The characters page then lists the character under "Characters from other works", and the wiki generates a page for each work. A character without `origins` is an original character of Seafoam.
+
 ## Update the YouTube data
 
 1. Download the metadata, captions, playlists and the best available thumbnails into `.cache/`. The videos are not downloaded. The script also checks again the videos that YouTube no longer lists, and saves why they are gone in `.cache/status/`.

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ term.name }} - {{ config.title }}{% endblock %}
+{% block summary %}Characters from {{ term.name }} that appear in the videos of Seafoam Kitten ASMR.{% endblock %}
+{% block heading %}{{ term.name }}{% endblock %}
+{% block content %}
+<p>Characters from {{ term.name }} that appear in the videos.</p>
+{{<character_table root="../../" characters={term.pages} caption={"Characters from " ~ term.name} hide_caption={true} />}}
+{% endblock %}
+{% block page_links %}{% endblock %}

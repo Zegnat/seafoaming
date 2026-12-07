@@ -8,6 +8,8 @@ build_search_index = false
 ignored_static = ["transcripts/*.md"]
 # Generated pages hold captions and descriptions that can contain template syntax.
 skip_content_templating = ["videos/**", "streams/**", "playlists/**", "collabs/**"]
+# Characters from other works name the work in [taxonomies] of their page, and get a generated page for each work.
+taxonomies = [{ name = "origins", render = true }]
 
 [slugify]
 # Keep YouTube IDs as they are: they are case sensitive.

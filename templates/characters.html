@@ -8,5 +8,21 @@
 {% block content %}
 {% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}
 {{ section.content | safe }}
-{{<character_table root={root} characters={section.pages} caption={section.title} />}}
+{# Characters from other works have origins; the original characters of Seafoam have none. #}
+{% set groups = [
+  {"id": "original", "title": "Original characters", "origin": false, "pages": [c for c in section.pages if not c.taxonomies.origins]},
+  {"id": "other-works", "title": "Characters from other works", "origin": true, "pages": [c for c in section.pages if c.taxonomies.origins]},
+] %}
+{% set groups = [g for g in groups if g.pages] %}
+<div class="toc" role="navigation" aria-labelledby="toc-title">
+<p id="toc-title"><b>Contents</b></p>
+<ol>
+{% for g in groups %}<li><a href="#{{ g.id }}">{{ g.title }}</a> <span class="small">({{ g.pages | length }})</span></li>
+{% endfor %}
+</ol>
+</div>
+{% for g in groups %}
+<h2 id="{{ g.id }}">{{ g.title }}</h2>
+{{<character_table root={root} characters={g.pages} caption={g.title} origin={g.origin} hide_caption={true} />}}
+{% endfor %}
 {% endblock %}

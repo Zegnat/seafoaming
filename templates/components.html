@@ -75,8 +75,8 @@
 {% if cards %}{% set top = cards[0] %}{{<stack root={root} cards={[{"id": p.extra.id, "folder": p.extra.folder or "", "placeholder": p.extra.placeholder or ""} for p in cards]} href={root ~ (top.path | trim_start(pat="/"))} title={top.title} width={width} />}}{% endif %}
 {% endcomponent character_stack %}
 
-{# A sortable table of character pages, in the order of characters. #}
-{% component character_table(root: string, characters: array, caption: string, hide_caption: bool = false) %}
+{# A sortable table of character pages, in the order of characters. origin adds a column with the works they come from. #}
+{% component character_table(root: string, characters: array, caption: string, origin: bool = false, hide_caption: bool = false) %}
 <table class="wikitable sortable">
 <caption{% if hide_caption %} class="sr-only"{% endif %}>{{ caption }}<span class="sr-only">, column headers with buttons are sortable</span></caption>
 <thead>
@@ -84,6 +84,7 @@
 <th><span class="sr-only">Thumbnails</span></th>
 <th aria-sort="ascending"><button>Name{{<sort_icons kind="letters" />}}</button></th>
 <th>Description</th>
+{% if origin %}<th><button>Origin{{<sort_icons kind="letters" />}}</button></th>{% endif %}
 <th class="num"><button>Videos{{<sort_icons kind="numbers" />}}</button></th>
 </tr>
 </thead>
@@ -93,12 +94,18 @@
 <td>{{<character_stack root={root} character={c} />}}</td>
 <td><a href="{{ root }}{{ c.path | trim_start(pat="/") }}">{{ c.title }}</a></td>
 <td>{{ c.description or "" }}</td>
+{% if origin %}<td>{{<origin_links root={root} character={c} />}}</td>{% endif %}
 <td class="num">{{ c.extra.videos | default(value=[]) | length }}</td>
 </tr>
 {% endfor %}
 </tbody>
 </table>
 {% endcomponent character_table %}
+
+{# Links to the generated page of each work that a character comes from. #}
+{% component origin_links(root: string, character: map) %}
+{% for o in character.taxonomies.origins | default(value=[]) %}<a href="{{ root }}origins/{{ o | slugify }}/">{{ o }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+{% endcomponent origin_links %}
 
 {# Small labels for videos that are not simply public. #}
 {# spotify is a Spotify link of the video, if it has one, and apple_music says if Apple Music has it: the video can

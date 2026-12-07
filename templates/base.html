@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-{% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}
+{# A taxonomy page, such as an origin, has no page or section: a map gives the fields that this template reads. #}
+{% set current = page or section or {"components": [taxonomy.name, term.slug], "title": term.name, "permalink": term.permalink, "content": "", "description": "", "relative_path": ""} %}{% set root = ["../" for c in current.components] | join(sep="") %}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{% if page %}{{ page.title }}{% else %}{{ section.title }}{% endif %} - {{ config.title }}{% endblock %}</title>
