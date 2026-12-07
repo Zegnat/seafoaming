@@ -61,9 +61,9 @@
 </table>
 {% endcomponent video_table %}
 
-{# A pile of up to three thumbnails ({id, placeholder}); the first one lies on top. #}
+{# A pile of up to three thumbnails ({id, placeholder}), in the order that they take turns on top; the first one lies on top. #}
 {% component stack(root: string, cards: array, href: string, title: string, width: integer = 160) %}
-<a class="stack" href="{{ href }}">{% for card in cards | reverse %}{% set file = root ~ "thumbs/" ~ (card.folder ~ "/" if card.folder else "") ~ card.id %}<img src="{{ file }}-320.webp" srcset="{{ file }}-320.webp 320w, {{ file }}-640.webp 640w" sizes="{{ width }}px" alt="{{ title if loop.last else '' }}" width="{{ width }}" height="{{ width * 9 // 16 }}"{% if card.placeholder %} style="background: url('{{ card.placeholder }}') center / cover"{% endif %} loading="lazy" decoding="async">{% endfor %}</a>
+<a class="stack" href="{{ href }}">{% for card in cards %}{% set file = root ~ "thumbs/" ~ (card.folder ~ "/" if card.folder else "") ~ card.id %}<img src="{{ file }}-320.webp" srcset="{{ file }}-320.webp 320w, {{ file }}-640.webp 640w" sizes="{{ width }}px" alt="{{ title if loop.first else '' }}" width="{{ width }}" height="{{ width * 9 // 16 }}"{% if card.placeholder %} style="background: url('{{ card.placeholder }}') center / cover"{% endif %} loading="lazy" decoding="async">{% endfor %}</a>
 {% endcomponent stack %}
 
 {# The stack of a character page: its most viewed appearances, because readers know those videos best. #}

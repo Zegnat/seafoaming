@@ -57,16 +57,19 @@ h3 { font-size: 1.15em; font-weight: normal; font-family: "Linux Libertine", Geo
 .icon { display: inline-block; vertical-align: text-bottom; line-height: 0; }
 .icon svg { display: block; width: var(--size); height: var(--size); }
 .stack { display: inline-grid; padding: 8px 8px 0 0; vertical-align: top; }
-.stack img { grid-area: 1 / 1; display: block; max-width: 100%; height: auto; border: 1px solid #a2a9b1; background: #fff; }
-.stack img:nth-last-child(2) { transform: translate(4px, -4px); }
-.stack img:nth-last-child(3) { transform: translate(8px, -8px); }
-/* On hover, the cards keep their places and take turns on top; the delays put each card at its own step. */
+/* The first card lies in the middle, on top. The second peeks out at the bottom left, the third at the top right.
+   A transform paints a card above cards without one, so all cards are positioned and z-index alone sets the order. */
+.stack img { grid-area: 1 / 1; position: relative; display: block; max-width: 100%; height: auto; border: 1px solid #a2a9b1; background: #fff; }
+.stack img:first-child:not(:only-child) { transform: translate(4px, -4px); z-index: 3; }
+.stack img:nth-child(2) { z-index: 1; }
+.stack img:nth-child(3) { transform: translate(8px, -8px); z-index: 2; }
+/* On hover, the cards keep their places and take turns on top in their order; the delays put each card at its own step. */
 .stack:hover img, .stack:focus img { animation: stack3 2.4s step-end infinite; }
-.stack:hover img:nth-last-child(2), .stack:focus img:nth-last-child(2) { animation-delay: -1.6s; }
-.stack:hover img:nth-last-child(3), .stack:focus img:nth-last-child(3) { animation-delay: -0.8s; }
+.stack:hover img:nth-child(2), .stack:focus img:nth-child(2) { animation-delay: -1.6s; }
+.stack:hover img:nth-child(3), .stack:focus img:nth-child(3) { animation-delay: -0.8s; }
 .stack:hover img:first-child:nth-last-child(2), .stack:focus img:first-child:nth-last-child(2),
 .stack:hover img:first-child:nth-last-child(2) ~ img, .stack:focus img:first-child:nth-last-child(2) ~ img { animation-name: stack2; animation-duration: 1.6s; }
-.stack:hover img:first-child:nth-last-child(2), .stack:focus img:first-child:nth-last-child(2) { animation-delay: -0.8s; }
+.stack:hover img:first-child:nth-last-child(2) ~ img, .stack:focus img:first-child:nth-last-child(2) ~ img { animation-delay: -0.8s; }
 .stack:hover img:only-child, .stack:focus img:only-child { animation: none; }
 @keyframes stack3 {
   0% { z-index: 3; }
