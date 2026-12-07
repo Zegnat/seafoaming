@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{# Each block gets the sections again, because a block does not see the variables of another block. #}
+{% block head %}
+{% set videos = get_section(path="videos/_index.md") %}{% set shorts = get_section(path="shorts/_index.md") %}{% set streams = get_section(path="streams/_index.md") %}{% set collabs = get_section(path="collabs/_index.md") %}
+{{<most_viewed_image pages={[p for p in [...videos.pages, ...shorts.pages, ...streams.pages, ...collabs.pages] if p.extra.id in (page.extra.videos or [])]} />}}
+{% endblock %}
 {% block content %}
 {% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}
 {% set videos = get_section(path="videos/_index.md") %}{% set shorts = get_section(path="shorts/_index.md") %}{% set streams = get_section(path="streams/_index.md") %}{% set collabs = get_section(path="collabs/_index.md") %}

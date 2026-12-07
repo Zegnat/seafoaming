@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block head %}{{<most_viewed_image pages={section.pages} />}}{% endblock %}
 {% block content %}
 {% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}
 {{ section.content | safe }}

@@ -88,3 +88,8 @@
 {% endif %}
 {% endcomponent preview_image %}
 
+{# The image of a link preview for a list of videos: the thumbnail of the video with the most views. #}
+{% component most_viewed_image(pages: array) %}
+{% set viewed = [p for p in pages if p.extra.views] | sort(attribute="extra.views") | reverse %}
+{% if pages %}{% set top = [...viewed, ...pages] | first %}{{<preview_image file={"thumbs/" ~ (top.extra.folder ~ "/" if top.extra.folder else "") ~ top.extra.id} />}}{% endif %}
+{% endcomponent most_viewed_image %}

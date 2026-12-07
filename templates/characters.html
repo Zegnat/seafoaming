@@ -1,4 +1,10 @@
 {% extends "base.html" %}
+{# The most viewed video of all characters is also the most viewed appearance of one of them. #}
+{% block head %}
+{% set videos = get_section(path="videos/_index.md") %}{% set shorts = get_section(path="shorts/_index.md") %}{% set streams = get_section(path="streams/_index.md") %}
+{# Without collabs: a generic page shows a video of the channel itself. #}
+{{<most_viewed_image pages={[p for p in [...videos.pages, ...shorts.pages, ...streams.pages] if [c for c in section.pages if p.extra.id in (c.extra.videos or [])]]} />}}
+{% endblock %}
 {% block content %}
 {% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}
 {{ section.content | safe }}

@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{# The top card of the playlist with the most views, like the preview of that playlist. #}
+{% block head %}
+{% set viewed = [p for p in section.pages if p.extra.views and p.extra.stack] | sort(attribute="extra.views") | reverse %}
+{% if viewed %}{% set card = viewed[0].extra.stack[0] %}{{<preview_image file={"thumbs/" ~ (card.folder ~ "/" if card.folder else "") ~ card.id} />}}{% endif %}
+{% endblock %}
 {% block content %}
 {% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}
 {{ section.content | safe }}

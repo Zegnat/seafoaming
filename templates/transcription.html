@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{% block head %}
+{% set videos = get_section(path="videos/_index.md") %}{% set shorts = get_section(path="shorts/_index.md") %}{% set streams = get_section(path="streams/_index.md") %}
+{# Without collabs: a generic page shows a video of the channel itself. #}
+{{<most_viewed_image pages={[...videos.pages, ...shorts.pages, ...streams.pages]} />}}
+{% endblock %}
 {% block content %}
 {% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}
 {{ page.content | safe }}
