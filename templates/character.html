@@ -8,13 +8,10 @@
 {% set current = page or section %}{% set root = ["../" for c in current.components] | join(sep="") %}
 {% set videos = get_section(path="videos/_index.md") %}{% set shorts = get_section(path="shorts/_index.md") %}{% set streams = get_section(path="streams/_index.md") %}{% set collabs = get_section(path="collabs/_index.md") %}
 {% set local = [p for p in [...videos.pages, ...shorts.pages, ...streams.pages, ...collabs.pages] | sort(attribute="date") if p.extra.id in (page.extra.videos or [])] %}
-{# The stack shows the most viewed appearances, because readers know those videos best. #}
-{% set viewed = [p for p in local if p.extra.views] | sort(attribute="extra.views") | reverse %}
-{% set cards = [...viewed, ...[p for p in local if not p.extra.views]][:3] %}
-{% if page.extra.species or cards %}
+{% if page.extra.species or local %}
 <table class="infobox">
 <tr><th colspan="2">{{ page.title }}</th></tr>
-{% if cards %}{% set top = cards[0] %}<tr><td colspan="2">{{<stack root={root} cards={[{"id": p.extra.id, "folder": p.extra.folder or "", "placeholder": p.extra.placeholder or ""} for p in cards]} href={root ~ (top.path | trim_start(pat="/"))} title={top.title} width={288} />}}</td></tr>{% endif %}
+{% if local %}<tr><td colspan="2">{{<character_stack root={root} character={page} width={288} />}}</td></tr>{% endif %}
 {% if page.extra.species %}<tr><th>Species</th><td>{{ page.extra.species }}</td></tr>{% endif %}
 </table>
 {% endif %}
